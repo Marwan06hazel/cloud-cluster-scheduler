@@ -8,11 +8,11 @@ public class SJFScheduler implements Scheduler {
 
     @Override
     public SimulationResult run(List<Process> input, int quantum, int cs) {
-        SimulationResult result = new  SimulationResult(name());
+        SimulationResult result = new SimulationResult(name());
 
         List<Process> processes = new ArrayList<>();
         for(Process p : input){
-            processes.add(p.copy());
+            processes.add(p.copy());  // Copy not to by modified by ACS Scheduler
         }
 
         int currentTime = 0;
@@ -23,7 +23,7 @@ public class SJFScheduler implements Scheduler {
         while (completed < n) {
             Process currentProcess = null;
 
-            //choose the SRTF from the processes that arrived and still has remaining time
+            // Choose the SRTF from the processes that arrived and still has remaining time
             for(Process p : processes){
                 if(p.arrival <= currentTime && p.remaining > 0){
                     if(currentProcess == null || p.remaining < currentProcess.remaining
@@ -33,7 +33,7 @@ public class SJFScheduler implements Scheduler {
                 }
             }
 
-            //if there is no process available wait(idle)
+            // If there is no process available wait (idle)
             if(currentProcess == null){
                 result.addSlot("IDLE", currentTime, currentTime+1);
                 result.logAt(currentTime, "Idle");
@@ -42,7 +42,7 @@ public class SJFScheduler implements Scheduler {
                 continue;
             }
 
-            //if switching from process to another add CS
+            // If switching from process to another add CS
             if(previousProcess != null && currentProcess != previousProcess && cs > 0){
                 result.addSlot("CS", currentTime, currentTime+cs);
                 result.logAt(currentTime, "Context Switch: " + previousProcess.id + " to " + currentProcess.id);

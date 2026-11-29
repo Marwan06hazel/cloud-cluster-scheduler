@@ -24,7 +24,7 @@ public class Process {
 
     public Process copy() {
         return new Process(id, arrival, burst, priority);
-    }
+    } // To make the scheduler able to take fresh inputs every time
 
     public boolean isFinished() { return remaining == 0; }
 
